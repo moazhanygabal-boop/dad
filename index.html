@@ -86,7 +86,7 @@ header{pointer-events:none}
 <section class="screen" id="film"><div><div class="verse">﴿وَهُوَ الَّذِي أَنزَلَ مِنَ السَّمَاءِ مَاءً فَأَخْرَجْنَا بِهِ نَبَاتَ كُلِّ شَيْءٍ﴾<small>سورة الأنعام — الآية ٩٩</small></div><p class="sub">بسم الله… لتبدأ حكاية أرضٍ يملؤها الخير.</p><button class="btn" id="continue">شاهد الأرض 🌱</button></div></section>
 <button class="tool" id="sound">🔊 الصوت</button>
 <div id="message" class="hidden"><h2 id="mt">أرض الخير</h2><p id="md">كل بذرة حكاية، وكل غرس أمل.</p></div>
-<div id="tools" class="hidden"><button class="tool" data-action="all">عرض الأرض</button><button class="tool" data-action="house">المنزل</button><button class="tool" data-action="palms">النخيل</button><button class="tool" data-action="fields">الزرع</button><button class="tool" data-action="pond">البحيرة</button><button class="tool" data-action="dev">الري التنبؤي</button><button class="tool" data-action="cactus">التين الشوكي</button><button class="tool" data-action="lemon">الليمون</button><button class="tool" data-action="labels">التسميات</button><button class="tool" data-action="grow">إعادة نمو الزرع</button><button class="tool" data-action="khatma">📖 ختمة القرآن</button><button class="tool" data-action="adk">الأذكار</button></div>
+<div id="tools" class="hidden"><button class="tool" data-action="all">عرض الأرض</button><button class="tool" data-action="house">المنزل</button><button class="tool" data-action="palms">النخيل</button><button class="tool" data-action="fields">الزرع</button><button class="tool" data-action="pond">البحيرة</button><button class="tool" data-action="dev">الري التنبؤي</button><button class="tool" data-action="cactus">التين الشوكي</button><button class="tool" data-action="lemon">الليمون</button><button class="tool" data-action="labels">التسميات</button><button class="tool" data-action="grow">إعادة نمو الزرع</button><button class="tool" data-action="khatma">📖 ختمة القرآن</button><button class="tool" data-action="adk">الأذكار</button><button class="tool" data-action="weather">☁️ الطقس</button></div>
 <section class="screen hidden" id="wish"><div class="gate-card"><div class="gate-ornament">🎂 ❀ 🎂</div><h1>عيد ميلاد سعيد<br>يا حج هاني</h1><div class="gate-line"></div><p class="gate-hadith">كل سنة وأنت طيب يا أغلى أب — من أولادك، ربنا يبارك في عمرك وصحتك ويجعل أرضك عامرة بالخير.</p><button class="btn" id="wishclose">ابدأ العرض 🌱</button></div></section>
 <aside id="irr" class="hidden"><button class="tool" id="irrx">✕</button><h3>💧 الري التنبؤي</h3><small>توقع تقديري للـ١٢ شهرًا القادمة</small>
 <div class="irc"><label>سيناريو المطر <select id="irRain"><option value="dry">جاف</option><option value="avg" selected>معتاد</option><option value="wet">ممطر</option></select></label></div>
@@ -683,6 +683,123 @@ $('khB').onclick=()=>{if(st.q===240)st.k--;st.q=Math.max(0,st.q-st.size);st.day=
 const close=()=>{$('kh').classList.add('hidden')};
 $('khX').onclick=close;
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.action==='khatma'){$('kh').classList.remove('hidden');show()}else close()}));
+})();
+</script>
+<style>
+#wx{position:fixed;z-index:4;top:64px;right:16px;width:min(340px,calc(100% - 32px));max-height:calc(100% - 190px);overflow:auto;padding:10px 14px;border:1px solid #d8b96caa;border-radius:16px;background:#10291df2;box-shadow:0 10px 30px #0007;font-size:.88rem;color:#fff8e9}
+#wx h3{font:700 1.2rem Amiri,serif;color:#f1d28b;margin:0 0 2px}#wxx{float:left}
+#wx small{color:#e8d5ad;display:block;margin-bottom:6px}
+#wxNow{display:flex;align-items:center;gap:12px;margin:8px 0;padding:10px;border-radius:12px;background:#07170d99;border:1px solid #d8b96c55}
+#wxNow .ic{font-size:2.6rem;line-height:1}#wxNow .t{font:700 2rem Tajawal;color:#f5dfaa;line-height:1}#wxNow .d{color:#e8d5ad;margin-top:3px}
+#wxK{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}
+#wxK div{background:#07170d99;border:1px solid #d8b96c55;border-radius:10px;padding:6px;text-align:center;font-size:.78rem}#wxK b{display:block;font-size:.95rem;color:#f5dfaa;direction:ltr}
+.wxd{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #d8b96c33}
+.wxd .n{flex:1;font-weight:700}.wxd .i{font-size:1.3rem}.wxd .r{direction:ltr;font-weight:700;min-width:70px;text-align:left}.wxd .p{color:#9ed3f0;font-size:.78rem;min-width:44px;text-align:left;direction:ltr}
+#wxT{display:flex;gap:6px;margin:8px 0 4px}#wxT .tool.on{background:#466b42}#wxG svg{width:100%;height:auto;direction:ltr;display:block}
+#wxTip{line-height:1.8;margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#466b4266;border:1px solid #d8b96c55}
+#wxMsg{padding:14px 4px;text-align:center;line-height:1.9}
+@media(max-width:650px){#wx{top:118px;max-height:calc(100% - 215px)}}
+</style>
+<aside id="wx" class="hidden"><button class="tool" id="wxx">✕</button><h3>☁️ طقس الفرافرة</h3><small id="wxS">الأرصاد الجوية · مركز الفرافرة · بيتحدث تلقائيًا</small>
+<div id="wxMsg">جارٍ جلب حالة الطقس…</div><div id="wxBody" class="hidden"><div id="wxNow"></div><div id="wxK"></div><div class="atabs" id="wxT"><button class="tool on" data-t="t">🌡️ الحرارة</button><button class="tool" data-t="p">☔ المطر</button><button class="tool" data-t="w">🌬️ الرياح</button></div><div id="wxG"></div><div id="wxD"></div><p id="wxTip"></p></div>
+<button class="tool" id="wxR" style="margin-top:8px">🔄 تحديث</button></aside>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const LAT=27.0583,LON=27.9703; // مركز الفرافرة (نفس موقع جوجل)
+const ar=(n,d=0)=>Number(n).toLocaleString('ar-EG',{maximumFractionDigits:d,minimumFractionDigits:d});
+const WMO={0:['☀️','صافي'],1:['🌤️','غالبًا صافي'],2:['⛅','غائم جزئيًا'],3:['☁️','غائم'],45:['🌫️','ضباب'],48:['🌫️','ضباب كثيف'],
+51:['🌦️','رذاذ خفيف'],53:['🌦️','رذاذ'],55:['🌦️','رذاذ كثيف'],56:['🌧️','رذاذ متجمد'],57:['🌧️','رذاذ متجمد'],
+61:['🌧️','مطر خفيف'],63:['🌧️','مطر'],65:['🌧️','مطر غزير'],66:['🌧️','مطر متجمد'],67:['🌧️','مطر متجمد'],
+71:['🌨️','ثلج خفيف'],73:['🌨️','ثلج'],75:['🌨️','ثلج كثيف'],77:['🌨️','حبيبات ثلج'],
+80:['🌦️','زخات مطر'],81:['🌧️','زخات مطر'],82:['⛈️','زخات غزيرة'],85:['🌨️','زخات ثلج'],86:['🌨️','زخات ثلج'],
+95:['⛈️','عاصفة رعدية'],96:['⛈️','عاصفة رعدية وبرد'],99:['⛈️','عاصفة رعدية وبرد']};
+const wmo=c=>WMO[c]||['🌡️','—'];
+const dirs=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
+const dirName=d=>dirs[Math.round(d/45)%8];
+const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+let busy=false;
+function msg(t,btn){const m=$('wxMsg');m.classList.remove('hidden');$('wxBody').classList.add('hidden');m.textContent=t}
+function tip(cur,d){
+ const t=[];
+ if(cur.temperature_2m>=38)t.push('حرارة عالية جدًا: اسقِ الغراس صباحًا باكرًا أو بعد العصر وتجنّب الظهيرة.');
+ else if(cur.temperature_2m<=6)t.push('الجو بارد: انتبه على الغراس الصغيرة من الصقيع ليلًا.');
+ if(cur.wind_speed_10m>=35)t.push('رياح قوية: أجّل الرش وراقب الغراس الصغيرة.');
+ const rain=d.precipitation_sum.slice(0,3).reduce((a,b)=>a+(b||0),0);
+ if(rain>=1)t.push('متوقع مطر خلال ٣ أيام: ممكن تقلّل الري.');
+ else t.push('لا أمطار متوقعة قريبًا: حافظ على جدول الري المعتاد.');
+ return t.join(' ');
+}
+let HJ=null,tab='t';
+function graph(){
+ const h=HJ&&HJ.hourly;if(!h)return;
+ let i0=h.time.findIndex(t=>t>=HJ.current.time.slice(0,13)+':00');if(i0<0)i0=0;
+ const key={t:'temperature_2m',p:'precipitation_probability',w:'wind_speed_10m'}[tab];
+ const unit={t:'°',p:'٪',w:''}[tab];
+ const v=h[key].slice(i0,i0+25),T=h.time.slice(i0,i0+25),n=v.length;if(n<2)return;
+ const W=300,H=110,L=14,R=14,top=22,bot=84;
+ let mn=Math.min(...v),mx=Math.max(...v);if(tab!=='t'){mn=0;mx=Math.max(mx,tab==='p'?100:10)}if(mx-mn<4)mx=mn+4;
+ const X=i=>L+(W-L-R)*i/(n-1),Y=x=>bot-(bot-top)*(x-mn)/(mx-mn);
+ const NS='http://www.w3.org/2000/svg';
+ const el=(tg,at,tx)=>{const e=document.createElementNS(NS,tg);for(const k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;return e};
+ const svg=el('svg',{viewBox:'0 0 '+W+' '+H});
+ let pts=v.map((x,i)=>X(i).toFixed(1)+','+Y(x).toFixed(1)).join(' ');
+ svg.append(el('polygon',{points:X(0)+','+bot+' '+pts+' '+X(n-1)+','+bot,fill:'#e7c46d',opacity:'.22'}));
+ svg.append(el('polyline',{points:pts,fill:'none',stroke:'#f1c84b','stroke-width':'2','stroke-linejoin':'round'}));
+ for(let i=0;i<n;i+=3){
+  svg.append(el('text',{x:X(i),y:Y(v[i])-6,'text-anchor':'middle',fill:'#e8d5ad','font-size':'9','font-weight':'700'},ar(v[i])+unit));
+  const hr=new Date(T[i]).getHours();
+  svg.append(el('text',{x:X(i),y:H-6,'text-anchor':'middle',fill:'#bfae86','font-size':'8'},ar(hr%12||12)+(hr<12?' ص':' م')));
+ }
+ const g=$('wxG');g.innerHTML='';g.append(svg);
+}
+document.querySelectorAll('#wxT .tool').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('#wxT .tool').forEach(x=>x.classList.toggle('on',x===b));graph()});
+function render(j){
+ HJ=j;
+ const c=j.current,d=j.daily,[ic,ds]=wmo(c.weather_code);
+ $('wxNow').innerHTML='';
+ const a=document.createElement('div');a.className='ic';a.textContent=ic;
+ const b=document.createElement('div');
+ const tt=document.createElement('div');tt.className='t';tt.textContent=ar(c.temperature_2m)+'°م';
+ const dd=document.createElement('div');dd.className='d';dd.textContent=ds+' · الإحساس '+ar(c.apparent_temperature)+'°';
+ b.append(tt,dd);$('wxNow').append(a,b);
+ const K=[['💧 الرطوبة',ar(c.relative_humidity_2m)+'٪'],['🌬️ الرياح',ar(c.wind_speed_10m)+' كم/س'],['🧭 الاتجاه',dirName(c.wind_direction_10m)],['🌧️ أمطار الآن',ar(c.precipitation,1)+' مم']];
+ $('wxK').innerHTML='';K.forEach(([k,v])=>{const e=document.createElement('div');e.append(k);const bb=document.createElement('b');bb.style.direction='rtl';bb.textContent=v;e.append(bb);$('wxK').append(e)});
+ $('wxD').innerHTML='';
+ d.time.slice(0,8).forEach((t,i)=>{
+  const r=document.createElement('div');r.className='wxd';
+  const n=document.createElement('span');n.className='n';n.textContent=i===0?'اليوم':i===1?'غدًا':days[new Date(t+'T12:00:00').getDay()];
+  const e=document.createElement('span');e.className='i';e.textContent=wmo(d.weather_code[i])[0];
+  const p=document.createElement('span');p.className='p';p.textContent='☔ '+ar(d.precipitation_probability_max[i])+'٪';
+  const g=document.createElement('span');g.className='r';g.textContent=ar(d.temperature_2m_min[i])+'° / '+ar(d.temperature_2m_max[i])+'°';
+  r.append(n,e,p,g);$('wxD').append(r)});
+ $('wxTip').textContent='🌱 '+tip(c,d);graph();
+ const tm=new Date(c.time);$('wxS').textContent='آخر تحديث: '+tm.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+' · الفرافرة';
+ $('wxMsg').classList.add('hidden');$('wxBody').classList.remove('hidden');
+}
+async function load(silent){
+ if(busy)return;busy=true;if(!silent||!HJ)msg('جارٍ جلب حالة الطقس…');
+ const u='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON
+  +'&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m'
+  +'&hourly=temperature_2m,precipitation_probability,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max'
+  +'&forecast_days=8&timezone=auto';
+ try{
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),12000);
+  const r=await fetch(u,{signal:ctl.signal});clearTimeout(to);
+  if(!r.ok)throw 0;render(await r.json());
+ }catch(e){if(!silent||!HJ)msg('تعذّر جلب الطقس. اتأكد إن النت شغال وجرّب التحديث تاني.')}
+ busy=false;
+}
+function open(){$('wx').classList.remove('hidden');$('message').classList.add('hidden');load(true)}
+function close(){if(!$('wx').classList.contains('hidden')){$('wx').classList.add('hidden');$('message').classList.remove('hidden')}}
+$('wxx').onclick=()=>{close();const b=document.querySelector('[data-action="weather"]');if(b){b.classList.remove('act');$('tools').querySelectorAll('.tool').forEach(t=>t.classList.remove('dim'))}};
+$('wxR').onclick=()=>load();
+load(true);setInterval(()=>load(true),10*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{
+ if(b.dataset.action==='weather'){b.classList.contains('act')?open():close()}else close();
+}));
 })();
 </script>
 </body></html>
